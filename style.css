@@ -1,0 +1,291 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.main {
+    height: 105vh;
+    width: 100%;
+    position: relative; /* Necessário para o carrossel de fundo */
+    overflow: hidden;
+
+    /* Camada base do Carrossel (ocupa o fundo de tudo) */
+    .carousel-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            filter: brightness(0.45); /* Escurece a foto para os textos brancos brilharem */
+
+            &.active {
+                opacity: 1;
+            }
+        }
+    }
+    
+    /* Fazendo o conteúdo original flutuar sobre o carrossel */
+    .header, .navbar, .thumbnail {
+        position: relative;
+        z-index: 10; /* Garante que fiquem acima das imagens */
+    }
+
+    a {
+        text-decoration: none;
+        color: white; /* Texto branco para contrastar com o fundo */
+        font-size: 15px;
+        display: flex;
+        gap: 10px;
+        transition: color 0.3s;
+
+        &:hover {
+            color: #c5a059; /* Dourado ao passar o mouse */
+        }
+
+        i {
+            font-size: 20px;
+        }
+    }
+
+    .header {
+        height: 5%;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2); /* Linha sutil */
+
+        .contacts {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+        }
+
+        .icons {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+    }
+
+    .navbar {
+        height: 10%;
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: end;
+        gap: 20px;
+        padding-right: 15%;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: large;
+    }
+
+    .thumbnail {
+        height: 80%;
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        .contents {
+            height: 100%;
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-around;
+
+            .text-content {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 20px;
+                color: white;
+
+                .title-content {
+                    font-size: 40px;
+                    font-family: 'Arial Black', Arial, Helvetica, sans-serif;
+                    text-align: center;
+                    text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+                }
+
+                .description-content {
+                    font-size: 20px;
+                    text-align: center;
+                    padding: 0 20px;
+                    text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+                }
+            }
+
+            button {
+                padding: 20px 30px;
+                font-size: 20px;
+                background-color: #c5a059; /* Dourado profissional */
+                border: none;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                border-radius: 4px;
+
+                a {
+                    text-decoration: none;
+                    color: white;
+                    display: block;
+                    font-weight: bold;
+                }
+
+                &:hover {
+                    background-color: #a38448;
+                    transform: translateY(-3px); /* Pequeno pulo ao hover */
+                }
+            }
+        }
+    }
+}
+
+.about-work {
+    height: auto;
+    min-height: 60vh;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    padding: 40px 5%;
+    gap: 30px;
+
+    .text-content {
+        flex: 1;
+        max-width: 500px;
+
+        .item-topico {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            
+            i {
+                font-size: 24px;
+                color: #c5a059;
+                margin-right: 15px;
+                margin-top: 5px;
+            }
+
+            .texto {
+                h3 {
+                    font-size: 22px;
+                    color: #222;
+                    font-family: sans-serif;
+                }
+
+                p {
+                    font-size: 16px;
+                    line-height: 1.5;
+                    color: #555;
+                }
+
+                .btn-promo {
+                    margin-top: 10%;
+                    display: inline-block;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 8px 16px;
+                    background-color: #25D366;
+                    color: #fff;
+                    text-decoration: none;
+                    border-radius: 4px;
+                    font-weight: bold;
+                    font-size: 14px;
+                    transition: 0.3s;
+
+                    a {
+                        height: 100%;
+                        width: 100%;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        flex-direction: row;
+                    }
+
+                    i {
+                        color: #fff;
+                    }
+
+                    &:hover {
+                        background-color: #128C7E;
+                        transform: scale(1.05);
+                    }
+                }
+            }
+        }
+    }
+
+    .image-content {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        
+        img {
+            max-width: 50%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+    }
+}
+
+.base-board {
+    height: 5vh;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    background-color: #a2a2a2;
+}
+
+@media (max-width: 768px) {
+    .about-work {
+        flex-direction: column-reverse;
+        text-align: center;
+        
+        .text-content .item-topico {
+            flex-direction: column;
+            align-items: center;
+            
+            i {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+    }
+}
